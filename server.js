@@ -9,6 +9,10 @@ import PROMPT_QA_EXAMPLES from "./prompt-qa-examples.js";
 
 const PROMPT_INSTRUCTIONS = fs.readFileSync('prompt-instructions.txt', 'utf8');
 
+if (!process.env.OPENAI_ORGANIZATION || !process.env.OPENAI_API_KEY) {
+    throw new Error('Missing env variables for OpenAI authentication!')
+}
+
 const configuration = new Configuration({
     organization: process.env.OPENAI_ORGANIZATION,
     apiKey: process.env.OPENAI_API_KEY
@@ -100,7 +104,7 @@ const constructPromptChatGPT = (PROMPT_INSTRUCTIONS, PROMPT_QA_EXAMPLES, session
 
 const smokeTestAPI = async () => {
     try {
-        const response = await openai.retrieveModel("text-davinci-003");
+        const response = await openai.retrieveModel("gpt-4o-2024-05-13");
     } catch (error) {
         serverStatusGreen = false
         const errorMessage = error.response ? (error.response.status + error.response.data) : error.message
@@ -122,7 +126,7 @@ const getResponse = async (PROMPT_INSTRUCTIONS, PROMPT_QA_EXAMPLES, sessionHisto
     }
     try {
         const response = await openai.createChatCompletion({
-            model: "gpt-3.5-turbo-0301",
+            model: "gpt-4o-2024-05-13",
             messages: messages,
             max_tokens: 256,
             temperature: 0.4

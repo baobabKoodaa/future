@@ -8,12 +8,12 @@ Try it here: [https://future.attejuvonen.fi](https://future.attejuvonen.fi)
 
 ### Dev
 
-1. Set up environment variables
+1. Set up environment variables (e.g. in /.vscode/launch.json)
     - OPENAI_API_KEY
     - OPENAI_ORGANIZATION
     - LOG_ENDPOINT
 
-2. Run server.js with node v17
+2. Run server.js with node v17 (e.g. with VSCode run -> run without debugging)
 
 3. Open http://localhost:3000
 
