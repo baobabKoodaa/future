@@ -1,3 +1,5 @@
+
+
 # WeChatGPT+
 
 ![Screenshot](public/screenshot2.jpg "Screenshot")
@@ -13,7 +15,7 @@ Try it here: [https://future.attejuvonen.fi](https://future.attejuvonen.fi)
     - OPENAI_ORGANIZATION
     - LOG_ENDPOINT
 
-2. Run server.js with node v17 (e.g. with VSCode run -> run without debugging)
+2. Install dependencies with `npm install`, then run server.js with node v17 (e.g. with VSCode run -> run without debugging)
 
 3. Open http://localhost:3000
 
